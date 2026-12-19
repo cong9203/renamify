@@ -32,3 +32,6 @@ Desktop.ini
 .env
 .env.local
 .env.*.local
+
+# Release packaging outputs
+release-artifacts/

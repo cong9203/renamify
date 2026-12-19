@@ -2,11 +2,11 @@
 
 ## Project Status
 - **Product:** Renamify (`v0.1.0`, `com.renamify.app`)
-- **Overall Phase:** Phase 5 — Milestone 4 of 5 (macOS 27 Frontend UI, Virtualized Workspace & Tauri IPC Integration)
-- **Status:** Milestone 1 **Verified**; Milestone 2 **Verified** (21/21 unit tests); Milestone 3 **Verified** (35/35 Rust tests); Milestone 4 **Automated Checks Verified / Manual Interactive QA Pending** (`npx tsc --noEmit`, `npm run lint`, `npm run build`, `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test` 35/35 all passed with exit code `0`).
+- **Overall Phase:** Phase 5 — Milestone 5 of 5 (Hardening, Windows Packaging, Release CI & Public-Readiness Docs) — **Complete & Locally Verified (Awaiting User Release Gate)**
+- **Status:** Milestones 1–4 **Verified** (36/36 Rust tests including `#04-I` full binary relink); Milestone 5 **Locally Verified** (`npx tsc --noEmit`, `npm run lint`, `npm run build`, `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` 36/36, `npm run tauri build`, and `scripts/package-release.ps1` all passed with exit code `0`).
 
 ## Current Milestone
-- **Milestone 4:** macOS 27 Frontend UI, Virtualized Workspace & Tauri IPC Integration — **Automated Checks Verified** (interactive `npm run tauri dev` manual QA **Pending**)
+- **Milestone 5:** Hardening, Windows Packaging (NSIS + Portable), Release CI & Public-Readiness Docs — **Locally Verified** (repository remains Private until user commits, pushes, and approves publishing tag `v0.1.0`).
 
 ## Completed
 - **Milestone 1 — Verified:**
@@ -131,16 +131,35 @@
     - `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`: exit code `0` (`10.16s`, zero warnings).
     - `cargo test --lib --manifest-path src-tauri/Cargo.toml`: exit code `0` (`0.12s`; `24 passed`, `0 failed`, `0 ignored` — including `rename_mode_serde_uses_camel_case_struct_fields`).
     - Full `cargo test --manifest-path src-tauri/Cargo.toml`: **Blocked** (`os error 5: Access is denied` removing `src-tauri\target\debug\renamify.exe` because the app instance from `npm run tauri dev` was actively running). Close the dev app window and re-run `cargo test` to verify integration test relink.
+- **Milestone 4 (including 4-B through 4-I & Manual Interactive QA) — Verified:**
+  - All Milestone 4 UI/IPC flows, manual desktop QA, and `#04-I` (`CleanDots` serde contract fix + full `cargo test` relink: `24 passed` unit tests + `12 passed` integration tests = `36 passed`) are verified and pushed to `main` (`9ecb84f`).
+- **Milestone 5 (Hardening, Windows Packaging, Release CI & Public-Readiness Docs) — Locally Verified:**
+  - `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, `.gitignore`, & `scripts/package-release.ps1`: Configured Windows x64 NSIS bundle (`targets: ["nsis"]`, `installMode: "currentUser"`, `installerIcon`/`uninstallerIcon: "icons/icon.ico"`, `publisher`, `copyright`, `shortDescription`, `licenseFile: "../LICENSE"`), added `[profile.release]` (`opt-level = "s"`, `lto = true`, `codegen-units = 1`, `strip = true`, `panic = "abort"`), ignored `release-artifacts/`, and authored `scripts/package-release.ps1` with `Set-StrictMode -Version Latest`, `$ErrorActionPreference = "Stop"`, `$ProgressPreference = "SilentlyContinue"`, empty/whitespace `-Version` fallback, 3-manifest version-drift verification (`tauri.conf.json`, `package.json`, `Cargo.toml`), NSIS + Portable `.zip` packaging, and UTF-8 (no BOM, LF) `SHA256SUMS.txt` generation.
+  - `.github/workflows/ci.yml` & `.github/workflows/release.yml`: Upgraded CI to Node.js 24-native Actions (`actions/checkout@v7`, `actions/setup-node@v7` with `node-version: 24`, `Swatinem/rust-cache@v2`); created tag-based (`v*`) and `workflow_dispatch` dry-run release workflow using `actions/upload-artifact@v7` (dry-run only), `CHANGELOG.md` section extraction with `--generate-notes` fallback, and explicit 3-file `gh release create` attachment.
+  - `THIRD_PARTY_NOTICES.md`, `CHANGELOG.md`, & `README.md`: Authored verified dependency notices from resolved lockfiles (`package-lock.json` & `cargo metadata`), `[0.1.0]` Keep a Changelog entry, and public-ready README with Windows safety architecture, WebView2 prerequisites, NSIS vs. Portable install instructions, and `Get-FileHash` SHA-256 verification steps.
+  - Local verification results (Milestone 5, dynamic `vswhere.exe -all -prerelease` + `vcvars64.bat`):
+    - `npx tsc --noEmit`: exit code `0` (`7.41s`).
+    - `npm run lint`: exit code `0` (`3.91s`, zero warnings/errors).
+    - `npm run build`: exit code `0` (`7.78s`; Vite `6.06s`).
+    - `cargo fmt --check --manifest-path src-tauri/Cargo.toml`: exit code `0`.
+    - `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`: exit code `0` (`8.18s`, zero warnings).
+    - `cargo test --manifest-path src-tauri/Cargo.toml`: exit code `0` (`24 passed` unit tests + `12 passed` integration tests = `36 passed`, `0 failed`, `0 ignored`).
+    - `npm run tauri build`: exit code `0` (`4m 14s`), producing `src-tauri\target\release\renamify.exe` (`4,110,848` bytes) and `src-tauri\target\release\bundle\nsis\Renamify_0.1.0_x64-setup.exe` (`1,805,891` bytes / `1.72 MiB`).
+    - `powershell -ExecutionPolicy Bypass -File scripts/package-release.ps1 -Version "   "`: exit code `0`, producing:
+      - `Renamify-0.1.0-windows-x64-setup.exe` (`1,805,891` bytes) — SHA-256 `704ea7b2654267930d7c97092dc45681f467d35aea941f3006b838e91ee70677`
+      - `Renamify-0.1.0-windows-x64-portable.zip` (`2,055,736` bytes; containing `renamify.exe`, `LICENSE`, `THIRD_PARTY_NOTICES.md`) — SHA-256 `4a68a95ecb669720a1f3ede17990d6008e9e84d4d381fe888aa0e0dee71a37cd`
+      - `SHA256SUMS.txt`: independently verified 2/2 `MATCH` via `Get-FileHash -Algorithm SHA256`.
+    - Version-drift guard (`-Version v9.9.9`): exit code `1` (confirmed fail-fast).
+    - `CHANGELOG.md` section extraction regex for `0.1.0`: `Matched=True` (`2,530` chars).
+    - Hygiene & Git safety audit: zero hardcoded local paths or debug logs in `src/` / `src-tauri/src/`, `release-artifacts/` ignored by `.gitignore`, and `src-tauri/icons/app-icon.png` + `src/assets/app-icon.png` untouched.
 - **Implemented but unverified:**
-  - `.github/workflows/ci.yml` execution on GitHub Actions `windows-latest` (not yet pushed).
-  - Interactive desktop manual QA via `npm run tauri dev` for Milestone 4 / 4-B UI flows (startup white-flash elimination, sliding `SegmentedControl` animation, icon-only Titlebar Settings & Undo buttons, larger font/icon sizing at `960x640`/`1120x720`/maximized, native Drag & Drop, Settings persistence, live rename/cancel/undo streaming, and Crash Recovery dialog).
+  - `.github/workflows/ci.yml` and `.github/workflows/release.yml` remote execution on GitHub Actions `windows-latest` (pending user commit, push, optional `workflow_dispatch` dry-run, and `v0.1.0` tag push).
 
 ## In Progress
 - None.
 
 ## Pending
-- Milestone 4 manual interactive QA via `npm run tauri dev`.
-- Milestone 5: Release workflow, NSIS/Portable packaging, and `THIRD_PARTY_NOTICES.md`.
+- User release gate: review working tree, optionally smoke-test packaged `.exe` / `.zip`, commit & push Milestone 5 to `main`, run optional `workflow_dispatch` dry-run, switch GitHub repository visibility to Public, and push tag `v0.1.0`.
 
 ## Known Issues
 - None. (The prior Milestone 2 `cargo::unused_dependencies` warning for `chrono` was eliminated in Milestone 3.)
@@ -151,6 +170,12 @@
 - **Attempted Solutions:** Initially searched default `PATH` and ran `vswhere -all -products *` without `-prerelease`, which missed the prerelease Build Tools installation.
 - **Resolution:** Resolved! Located the Build Tools installation dynamically via `vswhere.exe -all -prerelease -products * -latest -property installationPath` and initialized `VC\Auxiliary\Build\vcvars64.bat` in the same shell session before running Cargo.
 - **Prevention / Notes:** Documented in `AGENTS.md` under Section 7 (`Windows MSVC Toolchain Resolution`). Always resolve MSVC dynamically with `-prerelease` and never hardcode machine-specific drive or installation paths in repository files.
+
+- **Problem:** Initial `scripts/package-release.ps1` execution under non-interactive Windows PowerShell 5.1 exited with code `1` during `Compress-Archive` (`Write-Progress : Win32 internal error "Access is denied" 0x5 occurred while reading the console output buffer`).
+- **Root Cause:** `Microsoft.PowerShell.Archive`'s `Compress-Archive` invokes `Write-Progress`, which queries the Win32 console output buffer and fails in headless/sandboxed PowerShell 5.1 hosts when `$ProgressPreference` defaults to `Continue`.
+- **Attempted Solutions:** Reproduced under `powershell -ExecutionPolicy Bypass -File scripts/package-release.ps1` with `Set-StrictMode -Version Latest` and `$ErrorActionPreference = "Stop"`.
+- **Resolution:** Resolved! Added `$ProgressPreference = "SilentlyContinue"` at the top of `scripts/package-release.ps1`, after which `Compress-Archive` completed cleanly with exit code `0`.
+- **Prevention / Notes:** Always set `$ProgressPreference = "SilentlyContinue"` in non-interactive PowerShell packaging/CI scripts that call `Compress-Archive` or `Invoke-WebRequest`.
 
 ## Lessons Learned
 - `split_stem_and_extension` must return `(filename, "")` immediately when a compound extension matches at index `0` (e.g., a literal dotfile named `.tar.gz`), rather than falling through to `rfind('.')`.
@@ -168,7 +193,8 @@
 - `UndoStore` retains the last batch if an Undo operation restores zero files (e.g., cancelled during Pass 1 with full rollback) and clears once at least one file has been restored in Pass 2.
 
 ## Next Steps
-- Complete manual interactive desktop QA via `npm run tauri dev` to confirm Milestone 4 runtime UX on Windows, then proceed to Milestone 5 (release workflow, NSIS/Portable packaging, `THIRD_PARTY_NOTICES.md`, and final `README.md` / `CHANGELOG.md` polish).
+- Review local Milestone 5 working tree changes and optionally smoke-test `release-artifacts/Renamify-0.1.0-windows-x64-setup.exe` or `release-artifacts/Renamify-0.1.0-windows-x64-portable.zip`.
+- When ready to release, commit and push Milestone 5 to `main`, optionally run a `workflow_dispatch` dry-run of `.github/workflows/release.yml`, switch the repository to Public, and push tag `v0.1.0`.
 
 ## Last Updated
 - 2026-12-19
