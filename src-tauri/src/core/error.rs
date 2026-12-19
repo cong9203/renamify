@@ -5,7 +5,12 @@ use thiserror::Error;
 
 /// Validation failures for Windows filenames and prefixes.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Error)]
-#[serde(tag = "kind", content = "value", rename_all = "camelCase")]
+#[serde(
+    tag = "kind",
+    content = "value",
+    rename_all = "camelCase",
+    rename_all_fields = "camelCase"
+)]
 pub enum ValidationError {
     #[error("Filename or prefix cannot be empty or whitespace-only")]
     EmptyOrWhitespace,

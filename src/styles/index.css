@@ -7,6 +7,242 @@
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* ============================================================================
+   macOS 27 Solid Surface Design System — Light (Default) & Dark Themes
+   Main window remains strictly solid (zero OS Mica/Acrylic translucency).
+   ============================================================================ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Solid window & surface hierarchy */
+  --bg-window: #f5f5f7;
+  --bg-titlebar: #f5f5f7;
+  --bg-sidebar: #f5f5f7;
+  --bg-card: #ffffff;
+  --bg-layer: #f8f8fa;
+  --bg-inset: #f2f2f5;
+  --bg-control: #ffffff;
+  --bg-control-hover: #f0f0f3;
+  --bg-control-active: #e5e5ea;
+  --bg-segment-track: #e9e9ee;
+  --bg-segment-thumb: #ffffff;
+  --bg-row-hover: #f7f7fa;
+  --bg-toggle-off: #d1d1d6;
+
+  /* Crisp hairline borders */
+  --border-subtle: #e5e5ea;
+  --border-strong: #d1d1d6;
+  --border-card: #e3e3e8;
+
+  /* Typography */
+  --text-primary: #1d1d1f;
+  --text-secondary: #515154;
+  --text-tertiary: #86868b;
+  --text-disabled: #aeaeb2;
+
+  /* Semantic status palette */
+  --status-success-fg: #1b7f3a;
+  --status-success-bg: #eaf7ee;
+  --status-success-border: #c5ebd0;
+
+  --status-warning-fg: #a15c00;
+  --status-warning-bg: #fff5e6;
+  --status-warning-border: #f5d8a8;
+
+  --status-danger-fg: #c92a2a;
+  --status-danger-bg: #fef0f0;
+  --status-danger-border: #f8c9c9;
+
+  --status-info-fg: #5e35b1;
+  --status-info-bg: #f3eefe;
+  --status-info-border: #d9c8fa;
+
+  --status-neutral-fg: #515154;
+  --status-neutral-bg: #f0f0f3;
+  --status-neutral-border: #dcdce2;
+
+  /* Modal-only internal backdrop & shadows */
+  --modal-scrim: rgba(20, 20, 24, 0.32);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-layer: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-thumb: 0 1px 2px rgba(0, 0, 0, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.18), 0 4px 16px rgba(0, 0, 0, 0.08);
+  --scrollbar-thumb: rgba(0, 0, 0, 0.18);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Solid dark surfaces */
+  --bg-window: #1c1c1e;
+  --bg-titlebar: #1c1c1e;
+  --bg-sidebar: #1c1c1e;
+  --bg-card: #242426;
+  --bg-layer: #29292c;
+  --bg-inset: #2c2c2e;
+  --bg-control: #2c2c2e;
+  --bg-control-hover: #363639;
+  --bg-control-active: #424246;
+  --bg-segment-track: #18181a;
+  --bg-segment-thumb: #36363a;
+  --bg-row-hover: #2c2c30;
+  --bg-toggle-off: #48484a;
+
+  /* Crisp hairline borders */
+  --border-subtle: #333336;
+  --border-strong: #48484c;
+  --border-card: #323236;
+
+  /* Typography */
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-tertiary: #7c7c82;
+  --text-disabled: #5c5c62;
+
+  /* Semantic status palette */
+  --status-success-fg: #4cd964;
+  --status-success-bg: rgba(48, 209, 88, 0.14);
+  --status-success-border: rgba(48, 209, 88, 0.28);
+
+  --status-warning-fg: #ffb340;
+  --status-warning-bg: rgba(255, 159, 10, 0.14);
+  --status-warning-border: rgba(255, 159, 10, 0.3);
+
+  --status-danger-fg: #ff6961;
+  --status-danger-bg: rgba(255, 69, 58, 0.14);
+  --status-danger-border: rgba(255, 69, 58, 0.3);
+
+  --status-info-fg: #bf8cff;
+  --status-info-bg: rgba(175, 82, 222, 0.16);
+  --status-info-border: rgba(175, 82, 222, 0.32);
+
+  --status-neutral-fg: #a1a1a6;
+  --status-neutral-bg: #2e2e32;
+  --status-neutral-border: #3f3f44;
+
+  /* Modal-only internal backdrop & shadows */
+  --modal-scrim: rgba(0, 0, 0, 0.56);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-layer: 0 3px 10px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.22);
+  --shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.38), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.55), 0 4px 18px rgba(0, 0, 0, 0.35);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.2);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.34);
+}
+
+/* ============================================================================
+   6 Curated Accent Presets (macOS Blue Default + 5 Variants)
+   ============================================================================ */
+
+:root,
+[data-accent="blue"] {
+  --accent: #0071e3;
+  --accent-hover: #0062c4;
+  --accent-soft: rgba(0, 113, 227, 0.12);
+  --accent-soft-border: rgba(0, 113, 227, 0.3);
+  --accent-ring: rgba(0, 113, 227, 0.35);
+  --accent-fg: #ffffff;
+}
+
+[data-theme="dark"][data-accent="blue"] {
+  --accent: #0a84ff;
+  --accent-hover: #2997ff;
+  --accent-soft: rgba(10, 132, 255, 0.18);
+  --accent-soft-border: rgba(10, 132, 255, 0.36);
+  --accent-ring: rgba(10, 132, 255, 0.42);
+}
+
+[data-accent="purple"] {
+  --accent: #8e44ec;
+  --accent-hover: #7b32d9;
+  --accent-soft: rgba(142, 68, 236, 0.12);
+  --accent-soft-border: rgba(142, 68, 236, 0.3);
+  --accent-ring: rgba(142, 68, 236, 0.35);
+  --accent-fg: #ffffff;
+}
+
+[data-theme="dark"][data-accent="purple"] {
+  --accent: #a66bff;
+  --accent-hover: #b684ff;
+  --accent-soft: rgba(166, 107, 255, 0.18);
+  --accent-soft-border: rgba(166, 107, 255, 0.36);
+  --accent-ring: rgba(166, 107, 255, 0.42);
+}
+
+[data-accent="pink"] {
+  --accent: #e03582;
+  --accent-hover: #c92670;
+  --accent-soft: rgba(224, 53, 130, 0.12);
+  --accent-soft-border: rgba(224, 53, 130, 0.3);
+  --accent-ring: rgba(224, 53, 130, 0.35);
+  --accent-fg: #ffffff;
+}
+
+[data-theme="dark"][data-accent="pink"] {
+  --accent: #ff4d97;
+  --accent-hover: #ff69a8;
+  --accent-soft: rgba(255, 77, 151, 0.18);
+  --accent-soft-border: rgba(255, 77, 151, 0.36);
+  --accent-ring: rgba(255, 77, 151, 0.42);
+}
+
+[data-accent="orange"] {
+  --accent: #e06d00;
+  --accent-hover: #c75f00;
+  --accent-soft: rgba(224, 109, 0, 0.12);
+  --accent-soft-border: rgba(224, 109, 0, 0.3);
+  --accent-ring: rgba(224, 109, 0, 0.35);
+  --accent-fg: #ffffff;
+}
+
+[data-theme="dark"][data-accent="orange"] {
+  --accent: #ff9f0a;
+  --accent-hover: #ffb340;
+  --accent-soft: rgba(255, 159, 10, 0.18);
+  --accent-soft-border: rgba(255, 159, 10, 0.36);
+  --accent-ring: rgba(255, 159, 10, 0.42);
+  --accent-fg: #1c1c1e;
+}
+
+[data-accent="green"] {
+  --accent: #229644;
+  --accent-hover: #1c8039;
+  --accent-soft: rgba(34, 150, 68, 0.12);
+  --accent-soft-border: rgba(34, 150, 68, 0.3);
+  --accent-ring: rgba(34, 150, 68, 0.35);
+  --accent-fg: #ffffff;
+}
+
+[data-theme="dark"][data-accent="green"] {
+  --accent: #30d158;
+  --accent-hover: #4cd964;
+  --accent-soft: rgba(48, 209, 88, 0.18);
+  --accent-soft-border: rgba(48, 209, 88, 0.36);
+  --accent-ring: rgba(48, 209, 88, 0.42);
+  --accent-fg: #111612;
+}
+
+[data-accent="graphite"] {
+  --accent: #636366;
+  --accent-hover: #525256;
+  --accent-soft: rgba(99, 99, 102, 0.14);
+  --accent-soft-border: rgba(99, 99, 102, 0.32);
+  --accent-ring: rgba(99, 99, 102, 0.35);
+  --accent-fg: #ffffff;
+}
+
+[data-theme="dark"][data-accent="graphite"] {
+  --accent: #8e8e93;
+  --accent-hover: #a2a2a8;
+  --accent-soft: rgba(142, 142, 147, 0.2);
+  --accent-soft-border: rgba(142, 142, 147, 0.38);
+  --accent-ring: rgba(142, 142, 147, 0.42);
+  --accent-fg: #1c1c1e;
+}
+
 @layer base {
   html,
   body,
@@ -14,14 +250,61 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    background-color: #f5f5f7;
-    color: #1d1d1f;
+    background-color: var(--bg-window);
+    color: var(--text-primary);
     font-family: var(--font-sans);
     overflow: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 
   .font-mono {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+}
+
+/* Internal overlay backdrop blur — used ONLY for modals and drop overlays, never the main window */
+.modal-backdrop {
+  background-color: var(--modal-scrim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Smooth macOS-style sliding thumb for SegmentedControl */
+.segmented-thumb {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, width;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segmented-thumb {
+    transition: none;
   }
 }

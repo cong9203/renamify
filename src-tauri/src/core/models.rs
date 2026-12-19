@@ -147,7 +147,11 @@ pub struct PlannerSettings {
 
 /// Strategy for Mode 1 (`Randomize & Rename`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "kind", rename_all = "camelCase")]
+#[serde(
+    tag = "kind",
+    rename_all = "camelCase",
+    rename_all_fields = "camelCase"
+)]
 pub enum RandomizeStrategy {
     NumericOnly,
     /// Length must be in `2..=5`.
@@ -173,7 +177,11 @@ pub enum CaseStyle {
 
 /// Configuration for the active rename mode.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(tag = "mode", rename_all = "camelCase")]
+#[serde(
+    tag = "mode",
+    rename_all = "camelCase",
+    rename_all_fields = "camelCase"
+)]
 pub enum RenameMode {
     Randomize {
         prefix: String,
@@ -227,4 +235,43 @@ pub struct RenamePlan {
     pub skipped_noop_count: usize,
     pub skipped_collision_count: usize,
     pub invalid_count: usize,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rename_mode_serde_uses_camel_case_struct_fields() {
+        let clean_json = r#"{"mode":"cleanDots","normalizeSpaces":true}"#;
+        let parsed: RenameMode = serde_json::from_str(clean_json).unwrap();
+        assert_eq!(
+            parsed,
+            RenameMode::CleanDots {
+                normalize_spaces: true
+            }
+        );
+        assert_eq!(serde_json::to_string(&parsed).unwrap(), clean_json);
+
+        let rand_mode = RenameMode::Randomize {
+            prefix: "trip_".to_string(),
+            strategy: RandomizeStrategy::Alphanumeric { length: 4 },
+            seed: Some(42),
+        };
+        let rand_json = serde_json::to_string(&rand_mode).unwrap();
+        assert_eq!(
+            serde_json::from_str::<RenameMode>(&rand_json).unwrap(),
+            rand_mode
+        );
+
+        let case_mode = RenameMode::CaseConvert {
+            style: CaseStyle::TitleCase,
+        };
+        let case_json = serde_json::to_string(&case_mode).unwrap();
+        assert_eq!(case_json, r#"{"mode":"caseConvert","style":"titleCase"}"#);
+        assert_eq!(
+            serde_json::from_str::<RenameMode>(&case_json).unwrap(),
+            case_mode
+        );
+    }
 }
